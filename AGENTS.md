@@ -16,6 +16,13 @@
 
 - Commit and push after every step.
 
+## Behaviors first
+
+- I give the expected answers.
+- You write them as checks in checks.py.
+- You show me the checks failing.
+- Then you write the code that makes them pass.
+
 ## How I learn
 
 - I am new to Python. I have completed up to 13.7 of https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/ and I update this number as I learn.
