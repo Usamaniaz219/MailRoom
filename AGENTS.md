@@ -12,6 +12,10 @@
 
 - Never use a real person's email address. Use `@example.com`, and `@resend.dev` for practice sends.
 
+## Dates
+
+- Never read today's date inside the logic. Pass the run date in. Only the command line may read today's date.
+
 ## Workflow
 
 - Commit and push after every step.
