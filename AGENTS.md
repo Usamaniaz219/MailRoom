@@ -20,6 +20,10 @@
 
 - Commit and push after every step.
 
+## When something breaks
+
+- Show me the full error, exactly as printed, before changing anything.
+
 ## Behaviors first
 
 - I give the expected answers.
