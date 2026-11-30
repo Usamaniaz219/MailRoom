@@ -27,8 +27,8 @@
 ## Behaviors first
 
 - I give the expected answers.
-- You write them as checks in checks.py.
-- You show me the checks failing.
+- You write them as tests in test_mailroom.py, one test per behavior.
+- You show me the tests failing with `uv run pytest`.
 - Then you write the code that makes them pass.
 
 ## How I learn
