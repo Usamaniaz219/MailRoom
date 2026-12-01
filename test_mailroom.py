@@ -1,6 +1,14 @@
 from datetime import date
+from pathlib import Path
 
-from mailroom import count_by_group, count_subscribers, joined_since, next_send
+from mailroom import check_issue, count_by_group, count_subscribers, joined_since, next_send
+
+ISSUE_01 = Path(__file__).parent / "issues" / "issue-01.md"
+
+
+def read_issue_01():
+    with open(ISSUE_01, encoding="utf-8") as f:
+        return f.read()
 
 
 def test_total_subscribers():
@@ -38,3 +46,40 @@ def test_next_send_in_december_rolls_into_january():
 
 def test_next_send_on_the_last_day_of_december():
     assert next_send(date(2026, 12, 31)) == date(2027, 1, 4)
+
+
+def test_issue_01_has_no_problems():
+    assert check_issue(read_issue_01()) == []
+
+
+def test_subject_of_51_characters_is_one_problem():
+    text = read_issue_01()
+    text = text.replace("Subject: The Steep Club opens Monday", "Subject: " + "x" * 51)
+    assert len(check_issue(text)) == 1
+
+
+def test_preview_of_91_characters_is_one_problem():
+    text = read_issue_01()
+    old = "Preview: Your monthly tea box, chosen by our blenders. Founding members get the first box free."
+    text = text.replace(old, "Preview: " + "x" * 91)
+    assert len(check_issue(text)) == 1
+
+
+def test_no_first_name_in_the_body_is_one_problem():
+    text = read_issue_01()
+    text = text.replace("Hi {{first_name}},", "Hi there,")
+    assert len(check_issue(text)) == 1
+
+
+def test_two_links_is_one_problem():
+    text = read_issue_01()
+    text = text.replace("Steep well,", "[Read our blog](https://kettlebird.example/blog)\n\nSteep well,")
+    assert len(check_issue(text)) == 1
+
+
+def test_no_footer_and_no_greeting_is_two_problems():
+    text = read_issue_01()
+    text = text.replace("Hi {{first_name}},\n\n", "")
+    text = text.replace("You're getting this because you joined the Kettlebird Tea waitlist.\n", "")
+    text = text.replace("Kettlebird Tea, {{company_address}} · Unsubscribe: {{unsubscribe_url}}", "")
+    assert len(check_issue(text)) == 2
