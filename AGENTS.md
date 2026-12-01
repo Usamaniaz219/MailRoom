@@ -8,6 +8,11 @@
 
 - Use uv for everything.
 
+## Code layout
+
+- The code is a package under `src/mailroom`, one module per job.
+- Only the commands module prints.
+
 ## Email safety
 
 - Never use a real person's email address. Use `@example.com`, and `@resend.dev` for practice sends.

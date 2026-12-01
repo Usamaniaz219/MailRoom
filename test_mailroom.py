@@ -1,7 +1,8 @@
 from datetime import date
 from pathlib import Path
 
-from mailroom import check_issue, count_by_group, count_subscribers, joined_since, next_send
+from mailroom.checks import check_issue
+from mailroom.subscribers import count_by_group, count_subscribers, joined_since, next_send
 
 ISSUE_01 = Path(__file__).parent / "issues" / "issue-01.md"
 
