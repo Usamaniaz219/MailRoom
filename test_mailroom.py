@@ -58,6 +58,13 @@ def test_subject_of_51_characters_is_one_problem():
     assert len(check_issue(text)) == 1
 
 
+def test_subject_counts_each_emoji_piece_as_a_character():
+    # "👍🏽" looks like one character but is two to Python, so this subject is 51
+    text = read_issue_01()
+    text = text.replace("Subject: The Steep Club opens Monday", "Subject: 👍🏽 " + "x" * 48)
+    assert len(check_issue(text)) == 1
+
+
 def test_preview_of_91_characters_is_one_problem():
     text = read_issue_01()
     old = "Preview: Your monthly tea box, chosen by our blenders. Founding members get the first box free."
