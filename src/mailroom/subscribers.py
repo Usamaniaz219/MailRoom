@@ -1,33 +1,52 @@
 import csv
+from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
 
 DATA = Path(__file__).parent.parent.parent / "data" / "subscribers.csv"
 
 
-def read_rows(path: Path = DATA) -> list[dict[str, str]]:
+@dataclass
+class Subscriber:
+    first_name: str
+    last_name: str
+    email: str
+    group: str
+    joined_on: date
+    consent: str
+
+
+def read_subscribers(path: Path = DATA) -> list[Subscriber]:
+    subscribers: list[Subscriber] = []
     with open(path, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+        for row in csv.DictReader(f):
+            subscribers.append(Subscriber(
+                row["first_name"],
+                row["last_name"],
+                row["email"],
+                row["group"],
+                date.fromisoformat(row["joined_on"]),
+                row["consent"],
+            ))
+    return subscribers
 
 
 def count_subscribers(path: Path = DATA) -> int:
-    return len(read_rows(path))
+    return len(read_subscribers(path))
 
 
 def count_by_group(path: Path = DATA) -> dict[str, int]:
     counts = {}
-    for row in read_rows(path):
-        group = row["group"]
-        counts[group] = counts.get(group, 0) + 1
+    for subscriber in read_subscribers(path):
+        counts[subscriber.group] = counts.get(subscriber.group, 0) + 1
     return counts
 
 
 def joined_since(run_date: date, days: int, path: Path = DATA) -> int:
     start = run_date - timedelta(days=days)
     total = 0
-    for row in read_rows(path):
-        joined = date.fromisoformat(row["joined_on"])
-        if start <= joined <= run_date:
+    for subscriber in read_subscribers(path):
+        if start <= subscriber.joined_on <= run_date:
             total += 1
     return total
 

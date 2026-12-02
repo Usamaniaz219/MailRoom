@@ -17,6 +17,7 @@
 
 - The code is a package under `src/mailroom`, one module per job.
 - Only the commands module prints.
+- Pass Subscriber and Issue objects around, never raw rows or raw text.
 
 ## Email safety
 
