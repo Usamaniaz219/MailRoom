@@ -1,4 +1,4 @@
-def check_issue(text):
+def check_issue(text: str) -> list[str]:
     problems = []
     lines = text.splitlines()
 

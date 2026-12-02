@@ -4,14 +4,14 @@ from datetime import date
 from mailroom.subscribers import count_by_group, count_subscribers, joined_since, next_send
 
 
-def take_option(argv, i, name):
+def take_option(argv: list[str], i: int, name: str) -> str:
     if i + 1 >= len(argv):
         print("usage: missing value for " + name)
         sys.exit(1)
     return argv[i + 1]
 
 
-def main(argv):
+def main(argv: list[str]) -> None:
     if argv and argv[0] == "subscribers":
         run_date = date.today()
         days = None
@@ -48,5 +48,5 @@ def main(argv):
         print("       uv run mailroom next-send [--run-date YYYY-MM-DD]")
 
 
-def run():
+def run() -> None:
     main(sys.argv[1:])

@@ -8,6 +8,11 @@
 
 - Use uv for everything.
 
+## Types
+
+- Every function has type hints: each parameter and the return value.
+- `uv run pyright` must report 0 errors before a step is done.
+
 ## Code layout
 
 - The code is a package under `src/mailroom`, one module per job.
